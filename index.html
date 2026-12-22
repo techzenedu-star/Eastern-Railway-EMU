@@ -1,0 +1,708 @@
+<!-- ... existing code ... -->
+    /* Animated Dual Physical Wiper Blades (Parked COMPLETELY DOWN by default) */
+    #wipers-wrap {
+      position: fixed; inset: 0; z-index: 9; pointer-events: none; transition: opacity 0.25s;
+    }
+    .wiper-pivot {
+      position: fixed; bottom: clamp(195px, 32vh, 275px); width: 0; height: 0; opacity: 0.95;
+    }
+    .wiper-pivot::after {
+      content: ''; position: absolute; left: -6px; bottom: -4px; width: 12px; height: 12px;
+      border-radius: 50%; background: radial-gradient(circle at 35% 35%, #64748b, #0f172a);
+      border: 1px solid #020617;
+    }
+    .wiper-arm {
+      position: absolute; bottom: 0; left: -2.5px; width: 5px; height: 38vh;
+      background: linear-gradient(90deg, #06090f, #475569, #06090f);
+      border-radius: 3px; transform-origin: bottom center;
+      transform: rotate(-89deg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+    .wiper-arm::after {
+      content: ''; position: absolute; top: 4%; left: -3px; width: 11px; height: 58%;
+      background: linear-gradient(90deg, #020617, #1e293b, #020617);
+      border-radius: 2px; border: 1px solid #334155;
+    }
+
+    /* Glowing Amber LED PIS Ticker inside Top Header */
+    .pis-ticker {
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    .pis-ticker.pa-active {
+      color: #fde047;
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.95);
+      border-color: #f59e0b;
+    }
+<!-- ... existing code ... -->
+  <!-- Dual Physical Windshield Wipers (Bottom-Mounted, Parked Flat/Down) -->
+  <div id="wipers-wrap">
+    <div class="wiper-pivot" style="left: 36%;"><div id="wiper-arm-l" class="wiper-arm"></div></div>
+    <div class="wiper-pivot" style="left: 68%;"><div id="wiper-arm-r" class="wiper-arm"></div></div>
+  </div>
+
+  <!-- DIEGETIC CAB STRUCTURE -->
+  <div id="cab-structure">
+    <!-- TOP OVERHEAD HEADER + LIVE PA PIS TICKER -->
+    <div class="cab-header">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[10px] font-mono-tech font-bold text-slate-400 hidden sm:inline">ER • SDAH SOUTH</span>
+        <span id="panto-hdr-badge" class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700">25kV OHE</span>
+      </div>
+      <div id="pis-ticker" class="dest-board pis-ticker font-bn text-[11px] sm:text-xs md:text-sm truncate max-w-[60vw]">
+        34829 UP • শিয়ালদহ লোকাল / SEALDAH LOCAL
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="cab-clock" class="font-mono-tech text-xs font-bold text-amber-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-700">07:15:00</span>
+      </div>
+    </div>
+<!-- ... existing code ... -->
+          <select id="start-env" class="w-full bg-slate-950 text-slate-100 rounded-lg px-2 py-1.5 border border-slate-700 text-xs">
+            <option value="morning" selected>Golden Morning (সকাল)</option>
+            <option value="sunset">Golden Sunset (সন্ধ্যা)</option>
+            <option value="fog">Winter Fog (কুয়াশা)</option>
+            <option value="monsoon">Monsoon Rain (বর্ষা)</option>
+            <option value="night">Night Express (রাত)</option>
+          </select>
+        </div>
+      </div>
+<!-- ... existing code ... -->
+              <!-- TAB 3: ENV -->
+              <div id="ddu-tab-env" class="hidden space-y-1 text-[10px]">
+                <div class="flex justify-between items-center mb-0.5">
+                  <span class="text-[9px] font-bold text-sky-400 uppercase">Weather & Graphics</span>
+                  <button id="ddu-btn-gfx" class="bg-emerald-950 border border-emerald-600 text-emerald-300 px-1.5 py-0.5 rounded text-[8px] font-bold cursor-pointer">GFX: ULTRA</button>
+                </div>
+                <div class="grid grid-cols-3 gap-1">
+                  <button data-env="morning" class="env-opt bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded py-1 text-[8.5px] font-bold cursor-pointer">🌅 Morning</button>
+                  <button data-env="sunset" class="env-opt bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded py-1 text-[8.5px] font-bold cursor-pointer">🌇 Sunset</button>
+                  <button data-env="fog" class="env-opt bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded py-1 text-[8.5px] font-bold cursor-pointer">🌫️ Fog</button>
+                  <button data-env="monsoon" class="env-opt bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded py-1 text-[8.5px] font-bold cursor-pointer">🌧️ Monsoon</button>
+                  <button data-env="night" class="env-opt bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded py-1 text-[8.5px] font-bold cursor-pointer col-span-2">🌙 Night Express</button>
+                </div>
+              </div>
+
+              <!-- TAB 4: AUDIO MIXER & PA TEST -->
+              <div id="ddu-tab-audio" class="hidden space-y-1 text-[9px]">
+                <div class="flex justify-between items-center border-b border-sky-900/60 pb-0.5">
+                  <span class="font-bold text-sky-400 uppercase">Cab Sound Mixer</span>
+                  <button id="btn-test-pa" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-extrabold text-[8px] cursor-pointer">📢 TEST PA</button>
+                </div>
+                <div class="grid grid-cols-2 gap-x-2 gap-y-1 pt-0.5">
+                  <label class="flex flex-col text-slate-300"><span>Engine: <b id="v-eng">85%</b></span><input id="vol-eng" type="range" min="0" max="100" value="85" class="h-1.5 accent-sky-400"></label>
+                  <label class="flex flex-col text-slate-300"><span>Track: <b id="v-trk">90%</b></span><input id="vol-trk" type="range" min="0" max="100" value="90" class="h-1.5 accent-emerald-400"></label>
+                  <label class="flex flex-col text-slate-300"><span>Horns: <b id="v-hrn">95%</b></span><input id="vol-hrn" type="range" min="0" max="100" value="95" class="h-1.5 accent-amber-400"></label>
+                  <label class="flex flex-col text-slate-300"><span>PA Ann: <b id="v-pa">100%</b></span><input id="vol-pa" type="range" min="0" max="100" value="100" class="h-1.5 accent-purple-400"></label>
+                </div>
+              </div>
+
+              <!-- TAB 5: KEYS -->
+              <div id="ddu-tab-keys" class="hidden text-[9px] leading-snug text-slate-300 space-y-1">
+                <div><b class="text-emerald-400">GREEN:</b> Full Limit • <b class="text-yellow-300">2-YEL:</b> ≤60 • <b class="text-amber-400">1-YEL:</b> ≤30 • <b class="text-red-400">RED:</b> STOP</div>
+                <div class="text-sky-300"><b>W/S</b> Throttle • <b>A/D</b> EP Brake • <b>Space</b> EB • <b>Hold H</b> Horn • <b>O</b> Doors • <b>L</b> Light • <b>V</b> Wiper • <b>C</b> CabLight • <b>P</b> Panto • <b>Q</b> AWS • <b>1/2/3</b> Camera</div>
+              </div>
+            </div>
+            <div class="flex gap-1 mt-1">
+              <button class="ddu-softkey active" data-tab="drive">DRIVE</button>
+              <button class="ddu-softkey" data-tab="route">ROUTE</button>
+              <button class="ddu-softkey" data-tab="env">ENV</button>
+              <button class="ddu-softkey" data-tab="audio">AUDIO</button>
+              <button class="ddu-softkey" data-tab="keys">KEYS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- ... existing code ... -->
+      headlight: false,
+      wiper: false,
+      wiperAngle: -89,
+      wiperDir: 1,
+      cabLight: false,
+      muted: false,
+      viewMode: 1, // 1:Driver Cab, 2:Nose/Track Cam, 3:Exterior 3D Train Cam
+      mr: 8.0, bp: 5.0, bc: 0.0,
+      amps: 0,
+      score: 1000,
+      nextStIdx: 1,
+      served: new Set([1]),
+      announcedApproach: new Set([1]),
+      boarding: false,
+      boardPct: 0,
+      lastJointS: 0,
+      lastSwitchS: -999,
+      lastGateBellT: 0,
+      pitchDip: 0,
+      joltY: 0,
+      awsAlert: false,
+      awsAckedSigId: -1,
+      hornHeld: false,
+      wlBonusCooldown: 0,
+      starterStates: new Map()
+    };
+<!-- ... existing code ... -->
+    // =========================================================================
+    // 3. STUDIO-GRADE TRAIN AUDIO ENGINE (WEB AUDIO + CONVOLVER + PA SPEECH)
+    // =========================================================================
+    class TrainAudioEngine {
+      constructor() {
+        this.ctx = null; this.ready = false; this.master = null;
+        this.bus = { engine: null, track: null, horn: null, pa: null };
+        this.reverb = null; this.reverbSend = null;
+        this.igbtOscs = []; this.igbtGain = null; this.igbtFilter = null;
+        this.rollLowGain = null; this.rollMidGain = null; this.rollMidFilter = null;
+        this.flangeGain = null; this.blowerGain = null;
+        this.hornNodes = null;
+        this.compTimer = 14;
+        this.paVolume = 1.0;
+        this.pisTimer = null;
+      }
+
+      init() {
+        if (this.ready) {
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+          return;
+        }
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = state.muted ? 0 : 0.72;
+          this.master.connect(this.ctx.destination);
+
+          // Synthetic Outdoor Railway Convolver Reverb
+          const rLen = Math.floor(this.ctx.sampleRate * 1.45);
+          const rBuf = this.ctx.createBuffer(2, rLen, this.ctx.sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = rBuf.getChannelData(ch);
+            for (let i = 0; i < rLen; i++) {
+              d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rLen, 2.8);
+            }
+          }
+          this.reverb = this.ctx.createConvolver();
+          this.reverb.buffer = rBuf;
+          this.reverbSend = this.ctx.createGain();
+          this.reverbSend.gain.value = 0.28;
+          this.reverb.connect(this.reverbSend);
+          this.reverbSend.connect(this.master);
+
+          // 4 Sub-Mix Buses
+          const makeBus = (val) => {
+            const g = this.ctx.createGain(); g.gain.value = val; g.connect(this.master); return g;
+          };
+          this.bus.engine = makeBus(0.85);
+          this.bus.track  = makeBus(0.90);
+          this.bus.horn   = makeBus(0.95);
+          this.bus.pa     = makeBus(1.00);
+          this.bus.horn.connect(this.reverb);
+          this.bus.pa.connect(this.reverb);
+
+          // 1) 3-Phase IGBT/VVVF Traction Inverter Whine
+          this.igbtGain = this.ctx.createGain(); this.igbtGain.gain.value = 0;
+          this.igbtFilter = this.ctx.createBiquadFilter();
+          this.igbtFilter.type = 'bandpass'; this.igbtFilter.frequency.value = 420; this.igbtFilter.Q.value = 3.5;
+          [1, 1.5, 2.01, 3.0].forEach((mult, i) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = i === 0 ? 'sawtooth' : (i === 3 ? 'sine' : 'triangle');
+            osc.frequency.value = 100 * mult;
+            osc.connect(this.igbtFilter); osc.start();
+            this.igbtOscs.push({ osc, mult });
+          });
+          this.igbtFilter.connect(this.igbtGain);
+          this.igbtGain.connect(this.bus.engine);
+
+          // 2) Multi-Band Steel-on-Steel Rolling Roar (Deep Bogie Bass + Mid Steel Hum)
+          const bufLen = this.ctx.sampleRate * 2;
+          const nBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = nBuf.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufLen; i++) {
+            const w = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.045 * w) / 1.045;
+            lastOut = data[i]; data[i] *= 3.0;
+          }
+          const rollSrc1 = this.ctx.createBufferSource(); rollSrc1.buffer = nBuf; rollSrc1.loop = true;
+          const lowF = this.ctx.createBiquadFilter(); lowF.type = 'lowpass'; lowF.frequency.value = 135;
+          this.rollLowGain = this.ctx.createGain(); this.rollLowGain.gain.value = 0;
+          rollSrc1.connect(lowF); lowF.connect(this.rollLowGain); this.rollLowGain.connect(this.bus.track);
+          rollSrc1.start();
+
+          const rollSrc2 = this.ctx.createBufferSource(); rollSrc2.buffer = nBuf; rollSrc2.loop = true;
+          this.rollMidFilter = this.ctx.createBiquadFilter(); this.rollMidFilter.type = 'bandpass'; this.rollMidFilter.frequency.value = 480; this.rollMidFilter.Q.value = 1.4;
+          this.rollMidGain = this.ctx.createGain(); this.rollMidGain.gain.value = 0;
+          rollSrc2.connect(this.rollMidFilter); this.rollMidFilter.connect(this.rollMidGain); this.rollMidGain.connect(this.bus.track);
+          rollSrc2.start();
+
+          // 3) Curve Wheel Flange Squeal
+          const fOsc = this.ctx.createOscillator(); fOsc.type = 'sine'; fOsc.frequency.value = 2680;
+          this.flangeGain = this.ctx.createGain(); this.flangeGain.gain.value = 0;
+          fOsc.connect(this.flangeGain); this.flangeGain.connect(this.bus.track);
+          fOsc.start();
+
+          // 4) 50Hz Transformer Hum + Cab Blower Airflow
+          const bOsc = this.ctx.createOscillator(); bOsc.type = 'sine'; bOsc.frequency.value = 50;
+          this.blowerGain = this.ctx.createGain(); this.blowerGain.gain.value = 0.03;
+          bOsc.connect(this.blowerGain); this.blowerGain.connect(this.bus.engine);
+          bOsc.start();
+
+          this.ready = true;
+        } catch (e) { console.warn('Audio init failed:', e); }
+      }
+
+      setBusVol(name, pct) {
+        const v = Math.max(0, Math.min(1, pct / 100));
+        if (name === 'pa') this.paVolume = v;
+        if (this.ready && this.bus[name]) this.bus[name].gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
+      }
+
+      setMuted(m) {
+        if (!this.ready) return;
+        this.master.gain.setTargetAtTime(m ? 0 : 0.72, this.ctx.currentTime, 0.05);
+        if (m && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+
+      updateContinuous(dt, speedKmh, throttle, brakeNotch, pantoUp, curvature, onBridge) {
+        if (!this.ready) return;
+        const now = this.ctx.currentTime;
+        this.blowerGain.gain.setTargetAtTime(pantoUp ? 0.032 : 0, now, 0.2);
+
+        // Stepped Medha/BHEL 3-Phase VVVF Inverter Musical Bands
+        let stepBase = 90 + speedKmh * 4.2;
+        if (speedKmh > 12 && speedKmh < 28) stepBase = 155 + (speedKmh - 12) * 7.2;
+        else if (speedKmh >= 28 && speedKmh < 50) stepBase = 215 + (speedKmh - 28) * 6.8;
+        else if (speedKmh >= 50 && speedKmh < 80) stepBase = 310 + (speedKmh - 50) * 5.1;
+        else if (speedKmh >= 80) stepBase = 445 + (speedKmh - 80) * 3.8;
+
+        this.igbtOscs.forEach(({ osc, mult }) => osc.frequency.setTargetAtTime(stepBase * mult, now, 0.06));
+        this.igbtFilter.frequency.setTargetAtTime(Math.min(2000, stepBase * 1.9), now, 0.08);
+
+        const activePower = pantoUp && (throttle > 0 || (brakeNotch > 0 && speedKmh > 5));
+        const igbtVol = (speedKmh > 0.5 && activePower)
+          ? Math.min(0.22, 0.035 + throttle * 0.032 + (brakeNotch > 0 ? 0.06 : 0))
+          : (speedKmh > 2 ? 0.018 : 0);
+        this.igbtGain.gain.setTargetAtTime(igbtVol, now, 0.09);
+
+        // Rolling Roar + Hollow Bridge Resonance
+        const spdRatio = Math.min(1, speedKmh / 105);
+        this.rollLowGain.gain.setTargetAtTime(spdRatio * (onBridge ? 0.42 : 0.26), now, 0.12);
+        this.rollMidGain.gain.setTargetAtTime(spdRatio * (onBridge ? 0.24 : 0.14), now, 0.12);
+        this.rollMidFilter.frequency.setTargetAtTime(onBridge ? 240 + speedKmh * 4 : 380 + speedKmh * 8, now, 0.12);
+
+        // Curve Wheel Flange Squeal
+        const squeal = (speedKmh > 24 && Math.abs(curvature) > 0.012) ? Math.min(0.026, Math.abs(curvature) * 1.0) : 0;
+        this.flangeGain.gain.setTargetAtTime(squeal, now, 0.15);
+
+        // Periodic Main Air Compressor + Air-Dryer Purge
+        this.compTimer -= dt;
+        if (this.compTimer <= 0 && pantoUp) {
+          this.compTimer = 20 + Math.random() * 14;
+          this.playCompressorCycle();
+        }
+      }
+
+      // Authentic Double-Axle Bogie Rail-Joint Clatter (Da-Dum ... Da-Dum)
+      playRailJoint(speedKmh, onBridge) {
+        if (!this.ready || state.muted || speedKmh < 4) return;
+        const now = this.ctx.currentTime;
+        const hit = (offset, amp) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = onBridge ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime((onBridge ? 88 : 122) + Math.random() * 22, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(32, now + offset + 0.065);
+          const v = Math.min(0.28, (0.06 + (speedKmh / 110) * 0.18) * amp);
+          gain.gain.setValueAtTime(v, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.075);
+          osc.connect(gain); gain.connect(this.bus.track);
+          osc.start(now + offset); osc.stop(now + offset + 0.08);
+
+          // Crisp Steel Rail Ping
+          const ping = this.ctx.createOscillator(); const pg = this.ctx.createGain();
+          ping.type = 'sine'; ping.frequency.value = 1480 + Math.random() * 280;
+          pg.gain.setValueAtTime(v * 0.18, now + offset);
+          pg.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.03);
+          ping.connect(pg); pg.connect(this.bus.track);
+          ping.start(now + offset); ping.stop(now + offset + 0.035);
+        };
+        const axleGap = Math.max(0.055, 2.6 / Math.max(4, speedKmh / 3.6));
+        const bogieGap = Math.max(0.18, 12.0 / Math.max(8, speedKmh / 3.6));
+        hit(0, 1.0); hit(axleGap, 0.92);
+        hit(bogieGap, 0.85); hit(bogieGap + axleGap, 0.8);
+      }
+
+      // Junction Switch / Turnout Frog Clank
+      playSwitchClank(speedKmh) {
+        if (!this.ready || state.muted || speedKmh < 5) return;
+        const now = this.ctx.currentTime;
+        [0, 0.09, 0.21].forEach((off, i) => {
+          const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+          o.type = 'square'; o.frequency.setValueAtTime(620 - i * 90, now + off);
+          o.frequency.exponentialRampToValueAtTime(110, now + off + 0.055);
+          g.gain.setValueAtTime(0.14, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.06);
+          o.connect(g); g.connect(this.bus.track); o.start(now + off); o.stop(now + off + 0.065);
+        });
+      }
+
+      // Player Dual-Tone Brass Air Horn (~311Hz + ~392Hz + Compressed Air Attack)
+      startHorn() {
+        if (!this.ready || state.muted || this.hornNodes) return;
+        const now = this.ctx.currentTime;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.045);
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass'; filter.frequency.value = 1650;
+        filter.connect(gain); gain.connect(this.bus.horn);
+        const oscs = [311.1, 313.0, 392.0, 394.4, 622.2].map((f, i) => {
+          const o = this.ctx.createOscillator();
+          o.type = i === 4 ? 'triangle' : 'sawtooth'; o.frequency.value = f;
+          o.connect(filter); o.start(now); return o;
+        });
+        this.hornNodes = { oscs, gain };
+      }
+
+      stopHorn() {
+        if (!this.hornNodes || !this.ready) return;
+        const now = this.ctx.currentTime;
+        const { oscs, gain } = this.hornNodes;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(gain.gain.value, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        oscs.forEach(o => o.stop(now + 0.18));
+        this.hornNodes = null;
+      }
+
+      // Oncoming AI EMU Crossing Horn with True Doppler Frequency Bend
+      playAICrossingHorn() {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const blast = (startOff, dur, dopplerStart, dopplerEnd) => {
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, now + startOff);
+          g.gain.linearRampToValueAtTime(0.16, now + startOff + 0.06);
+          g.gain.setValueAtTime(0.15, now + startOff + dur - 0.1);
+          g.gain.exponentialRampToValueAtTime(0.001, now + startOff + dur);
+          const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1250;
+          f.connect(g); g.connect(this.bus.horn);
+          [294, 370].forEach(freq => {
+            const o = this.ctx.createOscillator(); o.type = 'sawtooth';
+            o.frequency.setValueAtTime(freq * dopplerStart, now + startOff);
+            o.frequency.linearRampToValueAtTime(freq * dopplerEnd, now + startOff + dur);
+            o.connect(f); o.start(now + startOff); o.stop(now + startOff + dur + 0.02);
+          });
+        };
+        blast(0.0, 0.45, 1.09, 1.07);  // Short warning blast approaching
+        blast(0.65, 1.45, 1.06, 0.91); // Long blast bending downward as it passes
+      }
+
+      // Distant Manned Level Crossing Gate Bell (Ding-Ding)
+      playGateBell(proximity = 0.7) {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+        o.type = 'sine'; o.frequency.value = 1320;
+        g.gain.setValueAtTime(0.09 * proximity, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        o.connect(g); g.connect(this.bus.horn); o.start(now); o.stop(now + 0.38);
+      }
+
+      // Eastern Railway 4-Note Metallic PA Chime (Ting-Tong-Ting-Tong)
+      playPAChime(onDone) {
+        if (!this.ready || state.muted) { if (onDone) onDone(); return; }
+        const now = this.ctx.currentTime;
+        const notes = [659.25, 523.25, 587.33, 440.0]; // E5 - C5 - D5 - A4
+        notes.forEach((freq, i) => {
+          const t = now + i * 0.26;
+          const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.18, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          o.connect(g); g.connect(this.bus.pa); o.start(t); o.stop(t + 0.58);
+        });
+        setTimeout(() => { if (onDone) onDone(); }, 1120);
+      }
+
+      // Authentic Guard 2-Ring Departure Buzzer
+      playGuardBuzzer() {
+        if (!this.ready || state.muted) return;
+        [0, 0.24].forEach(off => {
+          const t = this.ctx.currentTime + off;
+          const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.value = 920;
+          g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          o.connect(g); g.connect(this.bus.pa); o.start(t); o.stop(t + 0.16);
+        });
+      }
+
+      // Station PA Announcement (Chime + Live PIS Ticker + SpeechSynthesis Bengali/English)
+      announcePA(bnText, enText, tickerText) {
+        const pis = document.getElementById('pis-ticker');
+        if (pis) {
+          pis.textContent = `📢 ${tickerText}`;
+          pis.classList.add('pa-active');
+          clearTimeout(this.pisTimer);
+          this.pisTimer = setTimeout(() => {
+            pis.textContent = '34829 UP • শিয়ালদহ লোকাল / SEALDAH LOCAL';
+            pis.classList.remove('pa-active');
+          }, 8500);
+        }
+        if (state.muted || this.paVolume <= 0.02) return;
+        this.playPAChime(() => {
+          if (!('speechSynthesis' in window) || state.muted) return;
+          try {
+            window.speechSynthesis.cancel();
+            const voices = window.speechSynthesis.getVoices();
+            const bnVoice = voices.find(v => v.lang.toLowerCase().includes('bn')) || null;
+            const enVoice = voices.find(v => v.lang.toLowerCase().includes('en-in')) || voices.find(v => v.lang.toLowerCase().includes('en')) || null;
+
+            const u1 = new SpeechSynthesisUtterance(bnText);
+            u1.lang = 'bn-IN'; if (bnVoice) u1.voice = bnVoice;
+            u1.rate = 0.96; u1.volume = this.paVolume;
+
+            const u2 = new SpeechSynthesisUtterance(enText);
+            u2.lang = 'en-IN'; if (enVoice) u2.voice = enVoice;
+            u2.rate = 0.98; u2.volume = this.paVolume;
+
+            window.speechSynthesis.speak(u1);
+            window.speechSynthesis.speak(u2);
+          } catch (e) { /* Speech fallback silent */ }
+        });
+      }
+
+      playWiperSwish() {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const buf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * 0.18), this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 2.0;
+        const g = this.ctx.createGain(); g.gain.value = 0.045;
+        src.connect(f); f.connect(g); g.connect(this.master); src.start(now);
+      }
+
+      playAirHiss(heavy = false) {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const dur = heavy ? 0.65 : 0.22;
+        const buf = this.ctx.createBuffer(1, this.ctx.sampleRate * dur, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const f = this.ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = heavy ? 1200 : 2100;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(heavy ? 0.2 : 0.09, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(f); f.connect(g); g.connect(this.bus.engine);
+        src.start(now);
+      }
+
+      playClick(pitch = 680) {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+        o.type = 'square'; o.frequency.setValueAtTime(pitch, now);
+        o.frequency.exponentialRampToValueAtTime(160, now + 0.03);
+        g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+        o.connect(g); g.connect(this.master); o.start(now); o.stop(now + 0.04);
+      }
+
+      playBeep(freq = 880, dur = 0.14) {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(this.master); o.start(now); o.stop(now + dur + 0.01);
+      }
+
+      playChime() { [523.25, 659.25, 783.99].forEach((f, i) => setTimeout(() => this.playBeep(f, 0.25), i * 110)); }
+
+      playCompressorCycle() {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.value = 34;
+        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.045, now + 0.3);
+        g.gain.setValueAtTime(0.045, now + 1.9); g.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+        o.connect(g); g.connect(this.bus.engine); o.start(now); o.stop(now + 2.4);
+        setTimeout(() => this.playAirHiss(false), 2250); // Air-dryer purge psssht!
+      }
+
+      playDopplerWhoosh() {
+        if (!this.ready || state.muted) return;
+        const now = this.ctx.currentTime; const dur = 1.25;
+        const buf = this.ctx.createBuffer(1, this.ctx.sampleRate * dur, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const f = this.ctx.createBiquadFilter(); f.type = 'bandpass';
+        f.frequency.setValueAtTime(720, now); f.frequency.exponentialRampToValueAtTime(140, now + dur);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.32, now + 0.32);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(f); f.connect(g); g.connect(this.bus.track); src.start(now);
+      }
+    }
+    const audio = new TrainAudioEngine();
+<!-- ... existing code ... -->
+    const aiTrain = { g: buildEMUTrain(4, false), active: false, s: 0, speed: 24, whooshed: false, horned: false, cd: 8 };
+    aiTrain.g.visible = false;
+    scene.add(aiTrain.g);
+<!-- ... existing code ... -->
+      const presets = {
+        morning: {
+          top: 0x2b6cb0, hor: 0xffcfa0, sunC: 0xffe4b5, sunDir: [0.5, 0.22, -0.84],
+          cloud: 0.35, fogC: 0xe6c8a8, fogD: 0.0014, exp: 1.08, hemi: 0.72, sunI: 2.3
+        },
+        sunset: {
+          top: 0x3b2f63, hor: 0xff7b42, sunC: 0xff9e5e, sunDir: [-0.45, 0.14, -0.88],
+          cloud: 0.42, fogC: 0xd97d54, fogD: 0.0017, exp: 1.02, hemi: 0.58, sunI: 2.1
+        },
+        fog: {
+          top: 0x8a9aa8, hor: 0xd8e0e8, sunC: 0xf1f5f9, sunDir: [0.2, 0.4, -0.85],
+          cloud: 0.82, fogC: 0xcbd5e1, fogD: 0.0055, exp: 0.96, hemi: 0.78, sunI: 0.95
+        },
+        monsoon: {
+          top: 0x2c3645, hor: 0x5c6b7c, sunC: 0xcbd5e1, sunDir: [0.2, 0.45, -0.85],
+          cloud: 0.75, fogC: 0x566473, fogD: 0.0032, exp: 0.92, hemi: 0.65, sunI: 0.85
+        },
+        night: {
+          top: 0x030712, hor: 0x0f1a2e, sunC: 0x64748b, sunDir: [0.3, 0.35, -0.88],
+          cloud: 0.12, fogC: 0x080f1d, fogD: 0.0024, exp: 0.95, hemi: 0.22, sunI: 0.25
+        }
+      };
+<!-- ... existing code ... -->
+      rebuildEnvMap();
+      if (env === 'night' && !state.headlight) setHeadlight(true);
+    }
+<!-- ... existing code ... -->
+      if (state.doorsOpen) {
+        const st = STATIONS[state.nextStIdx];
+        if (st && Math.abs(getStS(st) - state.s) <= 68 && !state.served.has(st.id)) {
+          state.boarding = true; state.boardPct = 0;
+          const err = Math.abs(getStS(st) - state.s);
+          const pts = err <= 15 ? 100 : (err <= 35 ? 50 : 25);
+          state.score += pts;
+          showCabAlert(`Arrived ${st.bn} (${st.code}) • +${pts} pts`, 'success');
+          audio.announcePA(
+            `যাত্রীদের দৃষ্টি আকর্ষণ করছি। ডায়মন্ড হারবার শিয়ালদহ লোকাল ${st.bn} প্ল্যাটফর্মে দাঁড়িয়ে আছে।`,
+            `May I have your attention please. Diamond Harbour to Sealdah local is standing at ${st.en} platform.`,
+            `${st.bn} • STANDING AT ${st.en.toUpperCase()}`
+          );
+        }
+      } else {
+        audio.playGuardBuzzer();
+      }
+    }
+<!-- ... existing code ... -->
+    document.querySelectorAll('.ddu-softkey').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playClick(760);
+        document.querySelectorAll('.ddu-softkey').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['drive', 'route', 'env', 'audio', 'keys'].forEach(t => {
+          document.getElementById(`ddu-tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
+        });
+      });
+    });
+
+    // DDU Audio Mixer Sliders & Manual Test PA Button
+    const bindVol = (id, lblId, busName) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', (e) => {
+        document.getElementById(lblId).textContent = `${e.target.value}%`;
+        audio.setBusVol(busName, parseInt(e.target.value, 10));
+      });
+    };
+    bindVol('vol-eng', 'v-eng', 'engine');
+    bindVol('vol-trk', 'v-trk', 'track');
+    bindVol('vol-hrn', 'v-hrn', 'horn');
+    bindVol('vol-pa',  'v-pa',  'pa');
+    document.getElementById('btn-test-pa').addEventListener('click', () => {
+      const st = STATIONS[state.nextStIdx] || STATIONS[1];
+      audio.announcePA(
+        `পরবর্তী স্টেশন ${st.bn}।`,
+        `Next station is ${st.en}. Platform on the right.`,
+        `NEXT STOP: ${st.bn} / ${st.en.toUpperCase()}`
+      );
+    });
+<!-- ... existing code ... -->
+      const stNear = STATIONS[state.nextStIdx];
+      const onBr = stNear && stNear.bridge && Math.abs(getStS(stNear) - state.s) < 160;
+
+      if (state.s - state.lastJointS >= 18) {
+        state.lastJointS = state.s;
+        audio.playRailJoint(kmh, onBr);
+        state.joltY = Math.min(0.045, (kmh / 110) * 0.04);
+      }
+
+      // Junction Switch Clatter near Major Junctions
+      if (stNear && stNear.junc && Math.abs(getStS(stNear) - state.s) < 130 && Math.abs(state.s - state.lastSwitchS) > 55 && kmh > 8) {
+        state.lastSwitchS = state.s;
+        audio.playSwitchClank(kmh);
+      }
+
+      // Automatic Onboard Approach PA Announcement (~650m real / ~180m quick)
+      if (stNear && !state.announcedApproach.has(stNear.id)) {
+        const triggerDist = Math.max(185, 650 * state.scaleFactor);
+        const dToSt = getStS(stNear) - state.s;
+        if (dToSt > 80 && dToSt <= triggerDist && kmh > 8) {
+          state.announcedApproach.add(stNear.id);
+          audio.announcePA(
+            `পরবর্তী স্টেশন ${stNear.bn}। প্ল্যাটফর্ম ডানদিকে।`,
+            `Next station is ${stNear.en}. Platform on the right.`,
+            `NEXT: ${stNear.bn} (${stNear.code}) • ${stNear.en.toUpperCase()}`
+          );
+        }
+      }
+
+      audio.updateContinuous(dt, kmh, state.throttle, state.brakeNotch, state.pantoUp, curvature, onBr);
+<!-- ... existing code ... -->
+      if (state.wlBonusCooldown > 0) state.wlBonusCooldown -= dt;
+      if (getBiome(state.s) === 'rural') {
+        const ci = Math.floor(state.s / CHUNK_LEN);
+        if (ci > 3 && Math.abs((ci % 18) - 17) <= 2) {
+          const nowT = performance.now();
+          if (nowT - state.lastGateBellT > 650) {
+            state.lastGateBellT = nowT;
+            audio.playGateBell(0.75);
+          }
+          if (state.hornHeld && state.wlBonusCooldown <= 0) {
+            state.score += 25; state.wlBonusCooldown = 8;
+            showCabAlert('W/L Whistle Acknowledged! (+25 pts)', 'success');
+          }
+        }
+      }
+
+      // Windshield Wipers: Sweep smoothly when ON, Park completely DOWN (-89deg) when OFF
+      if (state.wiper) {
+        state.wiperAngle += state.wiperDir * dt * 135;
+        if (state.wiperAngle >= 34) { state.wiperAngle = 34; state.wiperDir = -1; audio.playWiperSwish(); }
+        if (state.wiperAngle <= -89) { state.wiperAngle = -89; state.wiperDir = 1; audio.playWiperSwish(); }
+      } else if (state.wiperAngle > -89) {
+        state.wiperAngle = Math.max(-89, state.wiperAngle - dt * 150);
+      }
+      document.getElementById('wiper-arm-l').style.transform = `rotate(${state.wiperAngle}deg)`;
+      document.getElementById('wiper-arm-r').style.transform = `rotate(${state.wiperAngle}deg)`;
+
+      if (!aiTrain.active) {
+        aiTrain.cd -= dt;
+        if (aiTrain.cd <= 0 && state.speedMs > 3) {
+          aiTrain.active = true; aiTrain.s = state.s + 760; aiTrain.whooshed = false; aiTrain.horned = false; aiTrain.g.visible = true;
+        }
+      } else {
+        aiTrain.s -= aiTrain.speed * dt;
+        aiTrain.g.position.set(getTrackX(aiTrain.s) - 4.2, 0, -aiTrain.s);
+        aiTrain.g.rotation.y = -getTrackAngle(aiTrain.s);
+        if (!aiTrain.horned && aiTrain.s - state.s < 340 && aiTrain.s > state.s) {
+          aiTrain.horned = true; audio.playAICrossingHorn();
+        }
+        if (!aiTrain.whooshed && aiTrain.s - state.s < 65 && aiTrain.s > state.s) {
+          aiTrain.whooshed = true; audio.playDopplerWhoosh();
+        }
+        if (aiTrain.s < state.s - 180) {
+          aiTrain.active = false; aiTrain.g.visible = false; aiTrain.cd = 16 + Math.random() * 14;
+        }
+      }
+<!-- ... existing code ... -->
